@@ -2,11 +2,9 @@
 
 From si-figures, run python source/draw_si.py for S1–S9. Optional arguments
 are figure numbers. For example, append 2 3 4 to render only those figures.
-The data directory contains CSVs and the archived display paths for S2–S4.
+Figures S2–S4 are drawn from the population and calibration CSVs.
 No model training, parameter estimation or changes to inventory values occur here.
 """
-import gzip
-import json
 from pathlib import Path
 import sys
 
@@ -88,7 +86,7 @@ def maps(z,column,shares):
         a=z[z.year==year].set_index('geoid')[column]
         assert len(a)==3108 and a.min()>=0
         if shares:
-            assert np.isclose(a.sum(),100)
+            assert a.notna().all() and np.isclose(a.sum(),100)
             scale=np.sqrt(a.clip(upper=.15)/.15)
         else:
             assert a.notna().all()
@@ -97,11 +95,9 @@ def maps(z,column,shares):
         d.polygons(X,Y,colors,True,None,.16)
         d.polygons(X,Y,None,False,'#5f6772',.24)
     if shares:
-        d.lab(163,240.4,'Share of national PWE (%)',ha='right')
+        d.lab(218,240.4,'Share of national PWE (%)',ha='right')
         ticks=[0,.01,.04,.09,.15]
-        d.colorbar(177,234,203,8,cm,np.sqrt(np.array(ticks)/.15),['0','0.01','0.04','0.09','≥0.15'])
-        d.box(414,234,13,8,missing,'#717980',.45)
-        d.lab(433,240.4,'No population data',d.small,'left')
+        d.colorbar(231,234,203,8,cm,np.sqrt(np.array(ticks)/.15),['0','0.01','0.04','0.09','≥0.15'])
     else:
         d.lab(218,240.4,'County mean coal PM|_2.5| (µg m|^−3|)',ha='right')
         d.colorbar(231,234,212,8,cm,np.linspace(0,1,5),['0','2','4','6','≥8'])
@@ -135,94 +131,67 @@ def s5():
     d.finish()
 
 
-def archive(n):
-    # These are graphical outlines in the coordinate system of each original
-    # panel. They cannot be used for inference or to regenerate numeric tables.
-    with gzip.open(BASE/'data'/f'S{n}_paths.json.gz','rt') as f:
-        return json.load(f)
-
-
-def artwork(panel,x,y,w,h,srcw,srch,palette,edges):
-    d.clip(x,y,w,h)
-    d.c.setLineJoin(1)
-    for paths,color,edge in zip(panel,palette,edges):
-        p=d.c.beginPath()
-        for pts in paths:
-            p.moveTo(x+pts[0][0]*w/srcw,d.H-y-pts[0][1]*h/srch)
-            for u,v in pts[1:]:
-                p.lineTo(x+u*w/srcw,d.H-y-v*h/srch)
-            p.close()
-        d.c.setFillColor(HexColor(color))
-        d.c.setStrokeColor(HexColor(color))
-        d.c.setLineWidth(edge)
-        d.c.drawPath(p,stroke=int(edge>0),fill=1,fillMode=0)
-    d.c.restoreState()
-    d.frame(x,y,w,h)
-
-
 def s2():
-    d.start('Figure_S2',400)
-    # Grid intercepts and tick spacings from the archived equal-aspect panels.
-    spec=[(120.7,2,3,0),(64.6,.1,6,1),(123.75,.1,3,1),
-          (67.1,2.5,6,1),(66.25,.025,6,3),(100.7,.2,4,1)]
-    for i,panel in enumerate(archive(2)):
-        r,j=divmod(i,3)
-        x,y,w=57+166*j,21.22+178*r,132
-        d.tag('abcdef'[i],x-33,178*r)
-        d.lab(x+w/2,y-9,['Coal','Gas','Oil'][j]+' '+d.chem(['NOx','SO2'][r]))
-        dx,inc,n,dec=spec[i]
-        # Thin crowded ticks without changing limits.
-        ticks=[k*inc for k in range(n) if i!=4 or k%2==0]
-        fmt=lambda v:f'{v:.{dec}f}'.rstrip('0').rstrip('.') if dec else str(int(v))
-        limits=(-.02/1.075*355*inc/dx,1.055/1.075*355*inc/dx)
-        d.axes(x,y,w,w,limits,limits,ticks,ticks,None,None,fmt,fmt)
-        d.rule([(x,y+w),(x+w,y)],'#535353',1.14,[4.4,4.4])
-        artwork(panel,x,y,w,w,355,355,[d.blue,d.orange],[0,0])
-    unit=' (million metric tons yr|^−1|)'
-    d.lab(13,177,'Other inventory emissions'+unit,rot=90)
-    d.lab(289,359,'CAMPD emissions'+unit)
-    legend(385,[('egrid','eGRID'),('nei','NEI'),('equal','1:1 agreement')])
+    v=d.table('geography_sensitivity.csv')
+    d.start('Figure_S2',218)
+    assert v.targets.eq(3108).all()
+    for i,values in enumerate([v.direct_missing/1e6,1000*(v.population_pwe-v.direct_pwe)]):
+        d.tag('ab'[i],270*i)
+        x,y,w,h=47+270*i,16,211,162
+        lim=[(0,2.1),(-19,2)][i]
+        ticks=[[0,.5,1,1.5,2],[-15,-10,-5,0]][i]
+        label=['Population omitted (millions)','Change in national PWE (ng m|^−3|)'][i]
+        X,Y=d.axes(x,y,w,h,(1933,2027),lim,v.year[::2],ticks,'Year',label,
+            yformat=lambda u:f'{u:g}'.replace('-','−'),offset=31,xgrid=False)
+        for year,val in zip(v.year,values):
+            d.box(X(year)-6,min(Y(0),Y(val)),12,abs(Y(val)-Y(0)),d.blue if i==0 else d.orange)
+        if i: d.rule([(x,Y(0)),(x+w,Y(0))],d.black,.72)
+        d.frame(x,y,w,h)
     d.finish()
 
 
 def s3():
-    d.start('Figure_S3',608)
-    labels='RFCW SRSO SRTV MROW SRVC ERCT RFCE NWPP SRMW SPSO AZNM RFCM'.split()
-    # Source units per major tick, source pixel spacing, and number of intervals.
-    ticks=[(1,51.4,5),(2,87.83,3),(2,100.5,2),(1,62,4),(2,78,3),(1,72.6,3),
-           (2,90,3),(1,79.7,3),(1,53.98,5),(1,61.4,4),(1,97.5,2),(1,54.45,5)]
-    for i,panel in enumerate(archive(3)):
-        r,j=divmod(i,3)
-        x,y,w,h=45+166*j,21.22+137*r,145,104
-        d.tag('abcdefghijkl'[i],x-24,137*r)
-        d.lab(x+w/2,y-9,labels[i])
-        dv,dy,n=ticks[i]
-        d.axes(x,y,w,h,(1995.5,2020.5),(0,286*dv/dy),[1996,2004,2012,2020],
-               [k*dv for k in range(n+1)],None,None,
-               xformat=str if r==3 else lambda v:'',xgrid=False)
-        artwork(panel,x,y,w,h,367.5,286,[d.black,d.blue],[.19,.48])
-    d.lab(13,278,EF,rot=90)
-    d.lab(283,563,'Year')
-    legend(589,[('epa','Observed'),('recon','XGBoost fit')])
+    v=d.table('state_sensitivity.csv')
+    d.start('Figure_S3',238)
+    for i,state in enumerate(['FL','VA']):
+        a=v[v.state_abbr==state]
+        d.tag('ab'[i],270*i)
+        x,y,w,h=50+i*270,18,205,160
+        lim=[(-.17,.02),(-.065,.015)][i]
+        ticks=[[-.16,-.12,-.08,-.04,0],[-.06,-.04,-.02,0]][i]
+        label=['Florida','Virginia'][i]+' PWE change (µg m|^−3|)'
+        X,Y=d.axes(x,y,w,h,(1935,2025),lim,a.year.iloc[::2],ticks,'Year',label,
+             yformat=lambda u:(f'{u:.2f}' if u else '0').replace('-','−'),offset=36)
+        d.rule([(x,Y(0)),(x+w,Y(0))],'#808080',1.05,[4,3])
+        series(X,Y,a.year,a.population-a.direct,'recon')
+        if not i:series(X,Y,a.year,a.population-a['rename'],'epa')
+    legend(224,[('recon','Relative to direct matching'),('epa','Relative to two code corrections (FL)')])
     d.finish()
 
 
 def s4():
-    d.start('Figure_S4',433)
-    spec=[(400.9,99.75,2500,4),(401,98.5,1000,4),(401,85.5,100,4),(401,140.3,200,2)]
-    for i,panel in enumerate(archive(4)):
-        r,j=divmod(i,2)
-        x,y,w,h=66+251*j,21.22+187*r,208,152
-        d.tag('abcd'[i],x-43,187*r)
-        d.lab(x+w/2,y-9,['SO|_2','NO|_x','Primary PM|_2.5','Primary PM|_10'][i])
-        z,dy,dv,n=spec[i]
-        d.axes(x,y,w,h,(2001.78,2024.22),((z-407)*dv/dy,z*dv/dy),
-               [2002,2006,2010,2014,2018,2022],[k*dv for k in range(n+1)],None,None,
-               yformat=lambda v:f'{v:,}',xgrid=False)
-        artwork(panel,x,y,w,h,575,407,FUELS,[0,.1,.1,.1,.15])
-    d.lab(13,191,'Emissions (10|^3| metric tons yr|^−1|)',rot=90)
-    d.lab(295,387,'Year')
-    legend(413,list(enumerate(['Coal','Natural gas','Oil','Biomass','Other'])),gap=11)
+    v=d.table('calibrations.csv')
+    t=d.table('training.csv')
+    d.start('Figure_S4',238)
+    for i in range(2):
+        d.tag('ab'[i],270*i)
+        x,y,w,h=49+i*270,18,206,160
+        if i==0:
+            X,Y=d.axes(x,y,w,h,XPERIOD,(0,3),YEARS,[0,1,2,3],'Year','National PWE (µg m|^−3|)',offset=26)
+        else:
+            X,Y=d.axes(x,y,w,h,(-.5,2.5),(-15,55),range(3),[-10,0,10,20,30,40,50],
+                'Training data','1990 relative to 2000 (%)',xformat=lambda n:['2005','2006','Both'][n],
+                yformat=lambda a:str(a).replace('-','−'),offset=30,xgrid=False)
+            d.rule([(x,Y(0)),(x+w,Y(0))],'#808080',1.05,[4,3])
+        for j,(mo,key) in enumerate(zip(['Lucas','MM','GAM'],['epa','recon','ap'])):
+            if not i:
+                a=v[v.model==mo]
+                series(X,Y,a.year,a.contemporary,key)
+            else:
+                a=t[t.model==mo].set_index('training').loc[['2005','2006','pooled']]
+                for u,val in enumerate(a['pct_change']):
+                    d.mark(X(u)+10*(j-1),Y(val),key)
+    legend(224,[('epa','Quadratic'),('recon','Michaelis–Menten'),('ap','Monotone GAM')])
     d.finish()
 
 
@@ -237,6 +206,11 @@ def weighted(g,activity,factor):
 
 
 def annual():
+    if (BASE/'data/Figure_S6_annual.csv').is_file() and not (BASE/'data/facility-attributes-1995-2020-CAMPD.csv').is_file():
+        t=d.table('Figure_S6_annual.csv')
+        assert len(t)==72 and t.loc[t.group.eq('national'),'n'].sum()==8552
+        t.to_csv(d.OUT/'Figure_S6_annual.csv',index=False)
+        return t
     from campd_s6 import run
     f,check=run()
     assert f.shape[0]==8552 and f.Year.between(1997,2020).all()
@@ -307,6 +281,9 @@ def s7():
             series(X,Y,z.year,z.high_pwe,'recon')
         else:
             d.rule([(x,Y(0)),(x+w,Y(0))],'#808080',1.05,[4,3])
+            for yr,lo,hi in zip(z.year,z.lower,z.upper):
+                d.rule([(X(yr),Y(lo)),(X(yr),Y(hi))],d.black,1.05)
+                for val in [lo,hi]:d.rule([(X(yr)-2.6,Y(val)),(X(yr)+2.6,Y(val))],d.black,.86)
             series(X,Y,z.year,z.difference,'epa')
     d.c.saveState()
     d.c.translate(-118,0)
@@ -338,12 +315,15 @@ def s8():
 def s9():
     # Use the full holdout for scatterplots and matched generation for annual mass.
     observations=d.table('TableS4_holdout_predictions.csv').replace({'pollutant':{'NOX':'NOx'}})
-    facility=d.table('annual-emissions-facility-aggregation-1995-2020-CAMPD.csv')
-    data=observations.merge(facility[['Facility ID','Year','Gross Load (MWh)']],left_on=['facility_id','Year'],right_on=['Facility ID','Year'],validate='m:1')
-    data=data.loc[data.Year.between(1997,2020)&(data['Gross Load (MWh)']>0)].copy()
-    for k in ['observed','predicted']:
-        data[k]=data[k+'_EF_g_per_kWh']*data['Gross Load (MWh)']*1000/907184.74/1e6
-    annual=data.groupby(['pollutant','Year'])[['observed','predicted']].sum()
+    if (BASE/'data/Figure_S9_annual_million_short_tons.csv').is_file() and 'facility_id' not in observations:
+        annual=d.table('Figure_S9_annual_million_short_tons.csv').set_index(['pollutant','Year'])
+    else:
+        facility=d.table('annual-emissions-facility-aggregation-1995-2020-CAMPD.csv')
+        data=observations.merge(facility[['Facility ID','Year','Gross Load (MWh)']],left_on=['facility_id','Year'],right_on=['Facility ID','Year'],validate='m:1')
+        data=data.loc[data.Year.between(1997,2020)&(data['Gross Load (MWh)']>0)].copy()
+        for k in ['observed','predicted']:
+            data[k]=data[k+'_EF_g_per_kWh']*data['Gross Load (MWh)']*1000/907184.74/1e6
+        annual=data.groupby(['pollutant','Year'])[['observed','predicted']].sum()
     annual.to_csv(d.OUT/'Figure_S9_annual_million_short_tons.csv')
     d.start('Figure_S9',7.1*72)
     for j,pol in enumerate(['SO2','NOx']):

@@ -25,7 +25,7 @@ ap$NOx <- ap$activity_GJ*ap$NOx_lb_per_MMBtu*0.45359237/1.05505585262/kg_per_ton
 stopifnot(!anyNA(ap),all(ap$SO2>0),all(ap$NOx>0),
           abs(ap$NOx[ap$year==1990 & ap$fuel=="Coal"]-4119250)<1e-5)
 save_data(ap,"ap42_calculation")
-# Manuscript ref. 34, EPA-450/4-91-026 (1991). Annual totals in Tg.
+# EPA-450/4-91-026 (1991), Tables 4 and 5 (ref. 33). Annual totals in Tg.
 epa <- data.frame(year=years,SO2=c(2.2,4.1,8.4,15.8,15.5,14.2)*1e9/kg_per_ton,
                    NOx=c(0.6,1.2,2.3,4.4,6.4,7.3)*1e9/kg_per_ton)
 total <- function(z) aggregate(cbind(SO2,NOx)~year,z,sum)

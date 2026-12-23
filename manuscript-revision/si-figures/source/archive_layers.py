@@ -1,4 +1,4 @@
-"""Optional. Rebuild the S2–S4 display paths from the original SI PNGs.
+"""Legacy only. Unused in the current manuscript. Rebuild the S2–S4 display paths from the original SI PNGs.
 
 Provide the embedded PNGs from the earlier SI, named S2.png, S3.png and
 S4.png. Requires ImageMagick. No marker is interpreted as a numeric observation.

@@ -11,14 +11,14 @@ Append figure numbers to render a subset. The default PNG resolution is 450 dpi.
 
 ## Inputs
 
-Place the project inputs in data/. The repository contains the rendering code. The inputs and the document are maintained separately.
+For public reproduction, run python reproduce.py --draw rebuilt from the parent directory. The following paths describe a full source run.
 
 | Figure | Files | Interpretation |
 | --- | --- | --- |
 | S1 | county_contributions.csv, state_contributions.csv and boundary files | County shares of national PWE use a square-root scale capped at 0.15%. The two rankings use uncapped 1990 values. |
-| S2 | S2_paths.json.gz | Archived eGRID and NEI comparison marks. CAMPD is on the horizontal axis. |
-| S3 | S3_paths.json.gz | Full-sample observed and fitted regional means. Do not substitute the facility holdout predictions. |
-| S4 | S4_paths.json.gz | Archived 2002–2024 EPA fuel series. |
+| S2 | geography_sensitivity.csv | Omitted population and changes in national PWE. |
+| S3 | state_sensitivity.csv | Changes in Florida and Virginia relative to direct code matching. |
+| S4 | calibrations.csv and training.csv | Historical trajectory and common-transport 1990–2000 comparison. |
 | S5 | county_pm25_pop_1940_2020.csv and boundary files | County means for the six historical years use a linear scale with an upper color limit of 8 µg per cubic meter. |
 | S6 | facility-attributes-1995-2020-CAMPD.csv and annual-emissions-facility-aggregation-1995-2020-CAMPD.csv | Facility-year generation in MWh, heat input in MMBtu, SO₂ in short tons and a binary control flag. |
 | S7 | Figure_S7_values.csv | County poverty groups and the difference between their population-weighted means. |
@@ -29,17 +29,7 @@ The boundary files are boundaries.csv.gz, county_states.csv and state_boundaries
 
 ## What the renderer reproduces
 
-S1 and S5–S9 draw from tabular data. S6 calculates ratios of sums and the first facility value at which cumulative activity weight reaches each quartile. The ribbons describe variation among facilities. They are not confidence intervals.
-
-S2–S4 retain the plotted marks from the earlier SI. The exact plotting tables for that revision were unavailable. The renderer uses vector outlines of the marks, resets the axes using the source scale and applies the common type and color styles. Raster resolution limits the fidelity of outlines. These paths contain no inferred study observations. They reproduce a display and cannot support a new statistical analysis.
-
-The optional command below regenerates the paths from the original embedded PNG files named S2.png, S3.png and S4.png. It requires the ImageMagick convert executable. Use the earlier SI images with their original dimensions.
-
-```sh
-python source/archive_layers.py path/to/original_pngs
-```
-
-The earlier analytical R scripts remain in the repository. This renderer does not train XGBoost, alter any historical inventory or rerun HyADS.
+All nine figures use numerical tables. S6 uses ratios of sums and weighted quartiles. In public reproduction mode it reads the published annual table. S9 reads holdout pairs and annual totals. The source-record checks below require the original CAMPD files and reference tables.
 
 ## Reconcile Figure S6 and Table S6
 

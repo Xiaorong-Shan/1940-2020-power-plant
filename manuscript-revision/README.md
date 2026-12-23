@@ -1,31 +1,26 @@
-# Historical U.S. power plant emissions and exposure
+# Historical U.S. power plant emissions and population exposure to coal PM₂.₅
 
-## Current figure order
+Use this directory for the revised manuscript. The earlier files in the repository root and the original [Zenodo record](https://zenodo.org/records/24693352) document previous analyses. They include superseded capacity-factor estimates and population summaries. Do not combine their PWE series with this release.
 
-| Item | Content | Renderer |
-| --- | --- | --- |
-| Figure 1 | Reconstructed SO₂ and NOₓ emissions by fuel and across fuels | main-figures/source/draw.py 1 |
-| Figure 2 | County concentrations and national population-weighted exposure | main-figures/source/draw.py 2 |
-| Figure 3 | State maxima and the years in which they occurred among nine sampled years | main-figures/source/draw.py 3 |
-| Figures 4–5 | Monitoring comparison and contributions of coal plant sites | main-figures/source/draw.py 4 5 |
-| Graphical abstract | Utility coal SO₂ used by HyADS and the exposure share of the top 86 sites | main-figures/source/draw.py ga |
-| Figures S1–S8 | County, inventory, emission factor and local exposure comparisons | si-figures/source/draw_si.py |
-| Figure S9 | Independent evaluation of the modern XGBoost models | si-figures/source/draw_si.py 9 |
-| Figure S6 and Table S6 | Annual and pooled statistics from one set of facility-years | si-figures/source/draw_si.py 6 |
+## Verify the results and reproduce the figures
 
-The historical inventory uses fuel records. Coal SO₂ from this inventory enters HyADS with the original 2005 quadratic calibration. Figure S3 shows full-sample fitted regional means. Figure S9 evaluates the modern emission-factor models on held-out facilities. Neither set of XGBoost predictions is used for the primary inventory or exposure estimates.
-
-## Reproduction
-
-Install Ghostscript and use Python 3.11 or later. The following commands use the input folders described in [main figures](main-figures/README.md) and [supporting figures](si-figures/README.md). The project inputs and documents are maintained separately from the public code.
+From this directory, use Python 3.12 and Ghostscript (gs on PATH). The commands below require no external data download after installing the packages. The destination must be new.
 
 ```sh
 python -m pip install -r si-figures/requirements.txt
-python main-figures/source/draw.py
-python si-figures/source/draw_si.py
-python si-figures/source/verify_s6.py
+python reproduce.py
+python reproduce.py --draw rebuilt
+python table-s12/calibration_comparison.py
 ```
 
-The last command compares the regenerated results to the archived reference tables. For a single figure, append its number to the appropriate rendering command. The scripts write the final artwork and numerical checks to each output directory.
+The checks use the derived tables in [results](results/README.md), also supplied as Data S1. The drawing command regenerates Figures 1–5, S1–S9 and the graphical abstract from those numerical results. Outputs are under rebuilt/main-figures/output and rebuilt/si-figures/output. The full analysis uses unrounded fractional populations. The distribution provides within-year population shares. A common change in units cancels in population-weighted means. The two code paths for S6 and S9 use either source records or the published numerical plotting tables.
 
-The legacy figure-2 directory supplies the emissions calculation for the new Figure 1. Archived CSV names remain stable to preserve existing input paths. The original R files in the repository predate the current figure numbering. Use the mapping above for the current manuscript.
+## Analytical scope
+
+- [Fuel reconstruction](figure-2/README.md) supplies Figure 1. File prefixes reflect the original numbering. Only coal SO₂ enters HyADS. The generator-based comparison and its XGBoost evaluation are supplementary.
+- [Population and exposure](population/README.md) documents the 2020 county geography, original archives required for the full upstream calculation, refitting, calibration checks and plant attribution. The reference is the 2005 quadratic HyADS conversion. The MM and constrained GAM fits use the same transport fields.
+- [Poverty analysis](figure-s7/README.md) provides the 2020-boundary Connecticut reconciliation and exact sensitivity bounds for missing classifications.
+- [Main graphics](main-figures/README.md) and [supporting graphics](si-figures/README.md) share a drawing library. Figures S2–S4 show geography and calibration sensitivity. The historical vector tracing utility has no role in the current calculations.
+- The population revision leaves transport counts, inventory emissions and county concentration surfaces unchanged. The historical reference series and modern county fields use different transport periods. Table S12A separately holds transport fixed in 1990 and 2000.
+
+The public package reproduces published statistics and graphics from derived results. Rebuilding the transport and calibration fields from scratch requires original inputs listed in the methods. This package contains no nominal census extract or private model archives.

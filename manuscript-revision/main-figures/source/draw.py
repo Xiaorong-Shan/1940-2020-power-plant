@@ -566,7 +566,7 @@ def abstract():
     top=math.ceil(.10*len(sites))
     share=sites.head(top).share_pct.sum()/100
     assert len(sites)==852 and top==86 and np.isclose(sites.share_pct.sum(),100)
-    assert np.isclose(share*100,59.0948989363557)
+    assert np.isclose(share*100,table('rank_comparison.csv').query("model=='Lucas' and cutoff_pct==10").pwe_rank_share.item())
     pd.DataFrame([dict(sites=len(sites),top_sites=top,pwe_share=share)]).to_csv(
         OUT/'TOC_ranked_site_share.csv',index=False)
     start('Graphical_Abstract',126,234)

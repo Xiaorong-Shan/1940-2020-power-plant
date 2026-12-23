@@ -1,0 +1,171 @@
+state,producer,fuel_scope,model_short_tons,eia_short_tons
+AK,Commercial Cogen,distillate/residual only,4.3230900596546,6.613867865546327
+AK,Commercial Non-Cogen,distillate/residual only,98.6597316518685,164.2443853277338
+AK,Electric Utility,distillate/residual only,937.9594893818668,1721.810267663894
+AK,Industrial Cogen,distillate/residual only,1120.5757898915758,2186.9856408739856
+AK,Industrial Non-Cogen,distillate/residual only,14.207001357869094,23.148537529412145
+AL,Electric Utility,distillate/residual only,181.86760062807133,142.19815910924603
+AL,Industrial Cogen,distillate/residual only,812.7138873260452,1477.0971566386797
+AR,Commercial Cogen,distillate/residual only,5.40482978349328,2.2046226218487757
+AR,Electric Utility,distillate/residual only,131.7162871254127,173.0628758151289
+AR,Industrial Cogen,distillate/residual only,22.215186000000003,103.61726322689246
+AR,Industrial Non-Cogen,distillate/residual only,0.0899442172744722,0.0
+AZ,Commercial Cogen,distillate/residual only,2.01942982897033,4.409245243697551
+AZ,Electric Utility,distillate/residual only,171.01328909359745,192.90447941176788
+AZ,Industrial Cogen,distillate/residual only,214.29293989578687,248.02004495798727
+AZ,Industrial Non-Cogen,distillate/residual only,1.6782158233856919,3.3069339327731635
+CA,Commercial Cogen,mixed,25.39142730058543,28.660094084034085
+CA,Commercial Non-Cogen,distillate/residual only,0.170412263762318,0.0
+CA,Electric Utility,distillate/residual only,8199.737724195542,7996.1662494455095
+CA,IPP NAICS-22 Cogen,mixed,14.287722956493319,23.148537529412145
+CA,IPP NAICS-22 Non-Cogen,mixed,53.105842828246566,3017.0260580000495
+CA,Industrial Cogen,mixed,145.1233859631572,40033.74219015192
+CO,Electric Utility,distillate/residual only,47.716248984923226,56.21787685714378
+CO,Industrial Cogen,distillate/residual only,6.66351984462899,2.2046226218487757
+CT,Commercial Cogen,distillate/residual only,181.08694636927743,197.31372465546542
+CT,Electric Utility,distillate/residual only,41596.24361788288,41971.605474756994
+CT,IPP NAICS-22 Cogen,mixed,83.82105420652178,171.9605645042045
+CT,Industrial Cogen,distillate/residual only,1989.132265795653,2224.4642254454147
+DC,Electric Utility,distillate/residual only,2530.17318023047,2538.6229490588653
+DE,Electric Utility,mixed,8266.510462453427,8330.1665766556
+DE,Industrial Cogen,mixed,654.8706094768004,37301.11245037036
+FL,Commercial Cogen,distillate/residual only,280.9806593929926,242.50848840336533
+FL,Electric Utility,distillate/residual only,161328.7201487571,163469.46047615394
+FL,IPP NAICS-22 Cogen,distillate/residual only,6.80194872765006,1.1023113109243878
+FL,IPP NAICS-22 Non-Cogen,mixed,0.340097436382503,0.0
+FL,Industrial Cogen,mixed,11397.818911616565,21632.85947689111
+GA,Commercial Cogen,distillate/residual only,0.1491,0.0
+GA,Commercial Non-Cogen,distillate/residual only,6.24729,5.511556554621939
+GA,Electric Utility,distillate/residual only,1275.07513065998,1033.9680096470759
+GA,IPP NAICS-22 Non-Cogen,distillate/residual only,0.04473,0.0
+GA,Industrial Cogen,mixed,13701.048245278409,13517.643605865767
+GA,Industrial Non-Cogen,distillate/residual only,1.23753,1.1023113109243878
+HI,Electric Utility,distillate/residual only,26862.465578742453,30104.12190134503
+HI,IPP NAICS-22 Cogen,distillate/residual only,2782.1232807968927,5844.454570521104
+HI,IPP NAICS-22 Non-Cogen,distillate/residual only,37.488213,51.80863161344623
+HI,Industrial Cogen,distillate/residual only,1237.6769802115366,2681.9234194790356
+IA,Commercial Cogen,distillate/residual only,2.134306178268689,1.1023113109243878
+IA,Electric Utility,distillate/residual only,105.38303861496017,202.82528121008735
+IA,IPP NAICS-22 Non-Cogen,distillate/residual only,0.6193299178011822,0.0
+IA,Industrial Cogen,mixed,18.8657421114821,79.36641438655593
+ID,Electric Utility,distillate/residual only,1.401574548882817,4.409245243697551
+ID,Industrial Cogen,distillate/residual only,11.0034430958568,20.943914907563368
+IL,Electric Utility,distillate/residual only,4137.589930230018,4116.030434991664
+IL,IPP NAICS-22 Non-Cogen,distillate/residual only,0.106992562113714,0.0
+IL,Industrial Cogen,mixed,36.1843948211912,221.56457349580197
+IL,Industrial Non-Cogen,distillate/residual only,0.611386069221221,1.1023113109243878
+IN,Commercial Cogen,distillate/residual only,6.20222846469106,6.613867865546327
+IN,Electric Utility,mixed,442.8587038803587,374.7858457142919
+IN,Industrial Cogen,mixed,3403.421462700344,3375.2772340504757
+IN,Industrial Non-Cogen,distillate/residual only,18.579547371164956,18.739292285714594
+KS,Electric Utility,distillate/residual only,159.92793432,1095.6974430588416
+KS,Industrial Cogen,mixed,184.3337167929647,182.98367761344838
+KY,Electric Utility,distillate/residual only,239.08270781699792,211.64377169748246
+LA,Electric Utility,distillate/residual only,402.06507919057776,407.8551850420235
+LA,IPP NAICS-22 Non-Cogen,other petroleum only,0.0,2925.5342191933255
+LA,Industrial Cogen,distillate/residual only,89.58364330254406,208.33683776470932
+MA,Commercial Cogen,distillate/residual only,1410.6527759296498,1444.0278173109482
+MA,Commercial Non-Cogen,distillate/residual only,30.6781779494799,65.03636734453889
+MA,Electric Utility,distillate/residual only,130852.1565235323,127324.67259094327
+MA,IPP NAICS-22 Cogen,mixed,73.93722336998518,151.01664959664114
+MA,IPP NAICS-22 Non-Cogen,distillate/residual only,14.89580337592873,8.818490487395103
+MA,Industrial Cogen,distillate/residual only,4625.968063590059,3601.251052789975
+MA,Industrial Non-Cogen,distillate/residual only,0.063326514115899,0.0
+MD,Commercial Cogen,distillate/residual only,214.80580717014027,181.881366302524
+MD,Electric Utility,distillate/residual only,24647.172838098028,26550.270234924807
+MD,IPP NAICS-22 Cogen,distillate/residual only,2821.19828124977,2343.5138470252487
+MD,Industrial Cogen,distillate/residual only,53.43057944271639,69.44561258823643
+ME,Commercial Non-Cogen,distillate/residual only,4.84893709408531,1.1023113109243878
+ME,Electric Utility,distillate/residual only,10426.841802047145,11359.318059075817
+ME,IPP NAICS-22 Cogen,distillate/residual only,58.303492499017494,198.4160359663898
+ME,IPP NAICS-22 Non-Cogen,distillate/residual only,3.3742603489769,4.409245243697551
+ME,Industrial Cogen,mixed,14540.35674764785,31798.374386235817
+MI,Commercial Cogen,distillate/residual only,8.79792315341236,16.534669663865817
+MI,Electric Utility,distillate/residual only,3451.3307047112958,3623.2972790084627
+MI,IPP NAICS-22 Cogen,distillate/residual only,1.58664078510593,3.3069339327731635
+MI,Industrial Cogen,mixed,1117.4052884662676,13706.138840033838
+MN,Commercial Cogen,distillate/residual only,24.33660503920811,25.35316015126092
+MN,Commercial Non-Cogen,distillate/residual only,0.1109304,0.0
+MN,Electric Utility,mixed,86.99141934,123.45886682353144
+MN,Industrial Cogen,mixed,153.36753323044871,153.2212722184899
+MN,Industrial Non-Cogen,distillate/residual only,0.3975006,0.0
+MO,Commercial Cogen,distillate/residual only,2.1399759505625453,4.409245243697551
+MO,Electric Utility,distillate/residual only,232.45252469656063,3537.316996756361
+MO,Industrial Cogen,mixed,11.31097086236734,9.920801798319491
+MS,Electric Utility,distillate/residual only,11527.558967844912,11255.700795848925
+MS,Industrial Cogen,mixed,1046.0766979495104,451.947637478999
+MT,Electric Utility,distillate/residual only,56.70593769947213,4.409245243697551
+MT,Industrial Cogen,mixed,107.17201349028649,508.1655143361428
+NC,Electric Utility,distillate/residual only,260.1553566340909,436.5152791260576
+NC,IPP NAICS-22 Cogen,mixed,12.10626647727272,25.35316015126092
+NC,Industrial Cogen,distillate/residual only,3909.708579635885,4735.52939173117
+NC,Industrial Non-Cogen,distillate/residual only,2.4719981249999963,5.511556554621939
+ND,Electric Utility,distillate/residual only,57.1702213444066,55.11556554621939
+ND,Industrial Cogen,distillate/residual only,1524.8625,609.5781549411864
+NE,Electric Utility,distillate/residual only,25.81834860194175,58.422499478992556
+NH,Commercial Cogen,distillate/residual only,925.0520492076243,499.3470238487477
+NH,Electric Utility,distillate/residual only,24623.127266641903,24504.38044184914
+NH,IPP NAICS-22 Non-Cogen,distillate/residual only,1.51149039320388,1.1023113109243878
+NH,Industrial Cogen,distillate/residual only,157.03860743074415,137.7889138655485
+NH,Industrial Non-Cogen,distillate/residual only,4.01272907838332,2.2046226218487757
+NJ,Commercial Cogen,distillate/residual only,1.7097647144172785,3.3069339327731635
+NJ,Electric Utility,distillate/residual only,4844.153477197517,6136.567067916068
+NJ,IPP NAICS-22 Cogen,distillate/residual only,35.559596501394196,100.3103292941193
+NJ,IPP NAICS-22 Non-Cogen,distillate/residual only,0.21372058930216,1.1023113109243878
+NJ,Industrial Cogen,mixed,1531.3096094617588,3223.1582731429103
+NJ,Industrial Non-Cogen,distillate/residual only,1.33409068970854,3.3069339327731635
+NM,Electric Utility,distillate/residual only,180.90644700392386,68.34330127731205
+NM,Industrial Cogen,distillate/residual only,4.64002716509434,4.409245243697551
+NV,Electric Utility,distillate/residual only,1272.405428883988,1381.196072588258
+NY,Commercial Cogen,distillate/residual only,924.4844399072829,1080.2650847059
+NY,Electric Utility,distillate/residual only,140316.1747553104,143734.78107667464
+NY,IPP NAICS-22 Cogen,distillate/residual only,32.63592286773706,66.13867865546327
+NY,Industrial Cogen,distillate/residual only,4196.643001951897,7284.073142588355
+OH,Commercial Cogen,distillate/residual only,15.81153705216631,22.046226218487757
+OH,Commercial Non-Cogen,distillate/residual only,16.7868888922588,23.148537529412145
+OH,Electric Utility,distillate/residual only,964.0674057034018,1024.0472078487562
+OH,Industrial Cogen,mixed,519.043265931918,3194.498179058876
+OK,Electric Utility,distillate/residual only,240.33531738215197,246.91773364706287
+OK,Industrial Cogen,distillate/residual only,773.686761697575,687.842258016818
+OK,Industrial Non-Cogen,distillate/residual only,2.27665789861059,4.409245243697551
+OR,Electric Utility,distillate/residual only,79.08820416,125.66348944538022
+OR,Industrial Cogen,distillate/residual only,55.8491963311425,116.84499895798511
+PA,Commercial Cogen,distillate/residual only,46.590186638757515,95.90108405042174
+PA,Commercial Non-Cogen,distillate/residual only,0.0770313369460697,0.0
+PA,Electric Utility,mixed,12573.827329635946,37241.587639580444
+PA,IPP NAICS-22 Cogen,mixed,2189.3080011626957,5420.064715815215
+PA,IPP NAICS-22 Non-Cogen,mixed,4.25699493649333,1.1023113109243878
+PA,Industrial Cogen,mixed,2233.640779592843,32169.853298017337
+PA,Industrial Non-Cogen,distillate/residual only,5.69221037222536,20.943914907563368
+PR,Industrial Cogen,no petroleum returns,0.0,0.0
+RI,Commercial Cogen,distillate/residual only,639.3182444237291,687.842258016818
+RI,Electric Utility,distillate/residual only,1100.6164608451897,1117.7436692773292
+SC,Commercial Cogen,distillate/residual only,3.23742047410009,7.716179176470715
+SC,Electric Utility,distillate/residual only,116.02272859370065,246.91773364706287
+SC,Industrial Cogen,distillate/residual only,2151.3064574017562,6547.729186890864
+SD,Electric Utility,distillate/residual only,29.36841978,62.83174472269011
+TN,Electric Utility,distillate/residual only,344.794107,297.6240539495847
+TN,Industrial Cogen,distillate/residual only,50.9691396514012,49.60400899159745
+TX,Commercial Cogen,distillate/residual only,59.3674374661399,20.943914907563368
+TX,Commercial Non-Cogen,distillate/residual only,10.8685037681711,12.125424420168267
+TX,Electric Utility,distillate/residual only,1645.8909429931023,1437.4139494454018
+TX,IPP NAICS-22 Cogen,distillate/residual only,29.020316555012712,30.86471670588286
+TX,Industrial Cogen,mixed,199.6297573423043,80412.50782062317
+TX,Industrial Non-Cogen,distillate/residual only,15.7663879338274,36.376273260504796
+UT,Commercial Cogen,distillate/residual only,0.205758,0.0
+UT,Electric Utility,distillate/residual only,74.94457320000001,33.06933932773163
+UT,Industrial Cogen,distillate/residual only,4.11516,1.1023113109243878
+VA,Electric Utility,distillate/residual only,4472.78198553392,5124.645284487479
+VA,IPP NAICS-22 Cogen,distillate/residual only,42.410004,105.82188584874123
+VA,Industrial Cogen,distillate/residual only,2927.000475,8168.126813949714
+VT,Electric Utility,distillate/residual only,6.813168206136215,14.330047042017043
+WA,Electric Utility,distillate/residual only,32.4048816,48.50169768067307
+WA,Industrial Cogen,mixed,2501.51916,1625.9091836134721
+WI,Electric Utility,distillate/residual only,147.7113695120001,209.43914907563368
+WI,IPP NAICS-22 Cogen,distillate/residual only,0.3624919199999997,0.0
+WI,Industrial Cogen,mixed,2217.5858255354415,9115.012230033763
+WI,Industrial Non-Cogen,distillate/residual only,0.7652607199999999,1.1023113109243878
+WV,Electric Utility,distillate/residual only,292.20895899426023,343.921129008409
+WV,Industrial Cogen,mixed,1223.34352243966,1256.6348944538022
+WY,Electric Utility,distillate/residual only,93.96602248727272,28.660094084034085
+WY,Industrial Cogen,distillate/residual only,47.81212290909095,156.52820615126308
