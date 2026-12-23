@@ -22,6 +22,8 @@ The revised inventory uses the prior HyADS project extracts. The early FPC low e
 
 The black national series uses EPA-450/4-91-026, *National Air Pollutant Emission Estimates, 1940–1990*, as in the original project. The optional coal-only reference CSV uses a different edition, EPA-454/R-00-002, Tables 3-2 and 3-4. The EPA vectors are distinct from the EIA annual checks. The fixed-sulfur series retains the prior 2% coal and oil and 0.02% gas assumptions, plus NOₓ rates of 0.50, 0.35 and 0.15 lb/MMBtu, respectively. These are the study's simplified assumptions. The comparison uses 1940 FPC fuel quantities and 1950–1990 EIA Annual Energy Review 2011 Table 8.4a heat inputs.
 
+The historical reconstruction now appears in Figure 1. The following script identifier refers to the older numbering.
+
 [Original project](https://github.com/Xiaorong-Shan/1940-2020-power-plant), Figure 2 script blob 08eff6dbf85f3ab0f5f7164baaac49ea442b70da. The prior facility values come from historical_year_fuel_summary_CF095(2).csv. The main figure replaces these values and the comparison figure retains them. The package contains no remote-write step.
 
 ## 1990 oil SO₂ comparison

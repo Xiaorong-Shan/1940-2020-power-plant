@@ -134,7 +134,7 @@ panel_a <- function(){
   national_panel(main)
   notes(260,FALSE)
 }
-render("Figure2_Revised",690,function() full_figure(main))
-render("Figure2a_National",319,panel_a)
-render("Figure2_Utility_1990",690,function() full_figure(utility,TRUE))
-render("Figure2_Prior_Comparison",690,function() full_figure(main,FALSE,TRUE))
+render("Figure1_Revised",690,function() full_figure(main))
+render("Figure1a_National",319,panel_a)
+render("Figure1_Utility_1990",690,function() full_figure(utility,TRUE))
+render("Figure1_Prior_Comparison",690,function() full_figure(main,FALSE,TRUE))

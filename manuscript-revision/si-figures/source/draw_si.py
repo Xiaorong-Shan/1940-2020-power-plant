@@ -1,6 +1,6 @@
 """Supporting figures for the power plant manuscript, using the main figure theme.
 
-From si-figures, run python source/draw_si.py for S1–S8. Optional arguments
+From si-figures, run python source/draw_si.py for S1–S9. Optional arguments
 are figure numbers. For example, append 2 3 4 to render only those figures.
 The data directory contains CSVs and the archived display paths for S2–S4.
 No model training, parameter estimation or changes to inventory values occur here.
@@ -16,11 +16,8 @@ from matplotlib import colors as col, colormaps
 from reportlab.lib.colors import HexColor
 
 BASE = Path(__file__).resolve().parents[1]
-if (BASE/'source/main_draw.py').is_file():
-    import main_draw as d
-else:
-    sys.path.insert(0, str(BASE.parent/'main-figures/source'))
-    import draw as d
+sys.path.insert(0, str(BASE.parent/'main-figures/source'))
+import draw as d
 
 d.BASE = BASE
 d.TMP = BASE/'working'
@@ -240,7 +237,8 @@ def weighted(g,activity,factor):
 
 
 def annual():
-    f=d.table('S6_facility_years.csv')
+    from campd_s6 import run
+    f,check=run()
     assert f.shape[0]==8552 and f.Year.between(1997,2020).all()
     assert (f.gen.gt(0)&f.heat.gt(0)&f.so2.ge(0)).all()
     rows=[]
@@ -250,6 +248,10 @@ def annual():
     fields='year group n ef ef25 ef75 rate rate25 rate75'.split()
     t=pd.DataFrame(rows,columns=fields)
     assert len(t)==72
+    joined=t.merge(check,on=['year','group'],validate='1:1',suffixes=('_plot','_table'))
+    assert len(joined)==72
+    for field in ['n','ef','rate']:
+        assert np.allclose(joined[field+'_plot'],joined[field+'_table'],rtol=1e-10)
     t.to_csv(d.OUT/'Figure_S6_annual.csv',index=False)
     return t
 
@@ -333,8 +335,64 @@ def s8():
     d.finish()
 
 
+def s9():
+    # Use the full holdout for scatterplots and matched generation for annual mass.
+    observations=d.table('TableS4_holdout_predictions.csv').replace({'pollutant':{'NOX':'NOx'}})
+    facility=d.table('annual-emissions-facility-aggregation-1995-2020-CAMPD.csv')
+    data=observations.merge(facility[['Facility ID','Year','Gross Load (MWh)']],left_on=['facility_id','Year'],right_on=['Facility ID','Year'],validate='m:1')
+    data=data.loc[data.Year.between(1997,2020)&(data['Gross Load (MWh)']>0)].copy()
+    for k in ['observed','predicted']:
+        data[k]=data[k+'_EF_g_per_kWh']*data['Gross Load (MWh)']*1000/907184.74/1e6
+    annual=data.groupby(['pollutant','Year'])[['observed','predicted']].sum()
+    annual.to_csv(d.OUT/'Figure_S9_annual_million_short_tons.csv')
+    d.start('Figure_S9',7.1*72)
+    for j,pol in enumerate(['SO2','NOx']):
+        x=57.55+270*j; y=21.22; w=189.44
+        d.tag('ab'[j],270*j)
+        d.lab(x+w/2,y-9,d.chem(pol))
+        z=observations.loc[observations.pollutant==pol]
+        obs=z.observed_EF_g_per_kWh.values
+        pred=z.predicted_EF_g_per_kWh.values
+        assert np.isfinite(obs+pred).all() and np.min([obs,pred])>=0
+        r2=1-((pred-obs)**2).sum()/((obs-obs.mean())**2).sum()
+        nme=abs(pred-obs).sum()/obs.sum()*100
+        nmb=(pred-obs).sum()/obs.sum()*100
+        metrics=[round(r2,3),round(nme,1),round(nmb,1)]
+        assert np.isfinite(metrics).all()
+        print(pol, "holdout R², NME (%), NMB (%)", metrics)
+        lim=10
+        assert max(obs.max(),pred.max())<=lim
+        vals=[0,2.5,5,7.5,10]
+        units_ef=' (g kWh|^−1|)'
+        X,Y=d.axes(x,y,w,w,(0,lim),(0,lim),vals,vals,'Observed emission factor'+units_ef,'Predicted emission factor'+units_ef,lambda v:f'{v:.1f}',lambda v:f'{v:.1f}',offset=30)
+        d.clip(x,y,w,w)
+        d.rule([(x,y+w),(x+w,y)],'#595959',.65*d.unit,[4*.65*d.unit]*2)
+        d.c.setFillColor(HexColor(d.blue));d.c.setFillAlpha(.18)
+        for a,b in zip(X(obs),Y(pred)):d.c.circle(a,d.H-b,1.43,stroke=0,fill=1)
+        d.c.restoreState()
+        d.frame(x,y,w,w)
+        labels=[f'R² = {r2:.3f}',f'NME = {nme:.1f}%',f'NMB = {nmb:.1f}%'.replace('-','−')]
+        d.box(x+7.4,y+7.4,max(d.width(t,d.small) for t in labels)+7.7,38.7,'#FFFFFF',d.black,.25*d.unit,2.2)
+        for i,t in enumerate(labels):d.lab(x+11.1,y+17.2+11.6*i,t,d.small,ha='left')
+        d.tag('cd'[j],270*j,d.firstrow)
+        y+=d.firstrow
+        d.lab(x+w/2,y-9,d.chem(pol))
+        series1=annual.loc[pol]
+        assert list(series1.index)==list(range(1997,2021))
+        X,Y=d.axes(x,y,w,w,(1996,2021),(0,series1.max().max()*1.07),[2000,2005,2010,2015,2020],[[0,.5,1],[0,.3,.6,.9]][j],'Year','Annual emissions (million short tons yr|^−1|)',yformat=lambda v:f'{v:.1f}',offset=25)
+        for k,v in [('epa','observed'),('recon','predicted')]:
+            nodes=list(zip(X(series1.index.to_numpy()),Y(series1[v].values)))
+            d.path(k,nodes)
+            for u,q in nodes:d.mark(u,q,k)
+    for k,v,x in [('epa','CAMPD',191),('recon','XGBoost',272)]:
+        cy=d.H-13.36
+        d.path(k,[(x,cy),(x+30,cy)])
+        d.mark(x+15,cy,k);d.lab(x+35,cy+3.15,v,d.small,'left')
+    d.finish()
+
+
 if __name__=='__main__':
-    functions={str(i):f for i,f in enumerate([s1,s2,s3,s4,s5,s6,s7,s8],start=1)}
+    functions={str(i):f for i,f in enumerate([s1,s2,s3,s4,s5,s6,s7,s8,s9],start=1)}
     keys=sys.argv[1:] or list(functions)
     for k in keys:
         functions[k]()

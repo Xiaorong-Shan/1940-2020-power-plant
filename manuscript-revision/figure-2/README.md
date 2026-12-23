@@ -1,6 +1,10 @@
-# Figure 2 | U.S. coal, natural gas and fuel oil emissions, 1940–1990
+# Figure 1 | U.S. coal, natural gas and fuel oil emissions, 1940–1990
 
 This working reconstruction replaces the capacity-factor estimates for natural gas and fuel oil with observed fuel consumption and explicit combustion factors. The revised coal inventory is unchanged. All numeric emissions files use US short tons per year unless the field name indicates another unit.
+
+## Current numbering
+
+This analysis supplies **Figure 1**. The directory name and the Figure2-prefixed CSV files remain unchanged so existing calculation scripts can still read them. The R graphics are diagnostics. Run [the manuscript renderer](../main-figures/README.md) for the typeset figure.
 
 ## Reproduce the figures
 
@@ -8,8 +12,8 @@ Copy the data/ folder from Figure2_Gas_Oil_Recalculation_R.zip into this directo
 
 ## Read the outputs
 
-- **Figure2_Revised** shows the reconstruction, EPA inventory and the manuscript’s fixed-sulfur scenario. **Figure2a_National** shows the two national panels separately. Both are supplied as vector PDFs and 360 dpi PNGs.
-- **Figure2_Utility_1990** limits the 1990 calculation to utilities for all three fuels. **Figure2_Prior_Comparison** adds the prior CF 0.95 facility estimates. The latter uses millions of short tons throughout to accommodate the very large earlier estimate for gas SO₂.
+- **Figure1_Revised** shows the reconstruction, EPA inventory and the manuscript’s fixed-sulfur scenario. **Figure1a_National** shows the two national panels separately. Both are supplied as vector PDFs and 360 dpi PNGs.
+- **Figure1_Utility_1990** limits the 1990 calculation to utilities for all three fuels. **Figure1_Prior_Comparison** adds the prior CF 0.95 facility estimates. The latter uses millions of short tons throughout to accommodate the very large earlier estimate for gas SO₂.
 - **Figure2_Emissions.csv** puts the three fuels and their sum side by side for each year, pollutant and scenario. The 1990 alternative rows are mutually exclusive. Never add these rows together. The final two reference columns are the fixed-sulfur calculation and the prior CF 0.95 model.
 - **Figure2a_national_short_tons.csv** and **Figure2b_by_fuel_short_tons.csv** are the plotted data. The two columns for NOₓ coincide until 1980. The 1990 split changes the coal method only. The filled 1992 endpoint is the manuscript estimate. The open 2003 endpoint is the sensitivity estimate.
 - The inventory includes all available coal records, even those with no suitable transport match. **coal_inventory_vs_hyads.csv** reconciles 2,103 applied records separately. The revisions to gas and oil do not change the coal sulfate simulations or population-weighted concentrations.
@@ -18,7 +22,7 @@ Copy the data/ folder from Figure2_Gas_Oil_Recalculation_R.zip into this directo
 
 ## Suggested working caption
 
-**Figure 2.** Estimated annual NOₓ and SO₂ emissions from U.S. power plants at ten-year intervals, 1940–1990. Panel (a) compares the sum of reconstructed coal, natural gas and fuel oil emissions with the EPA inventory and an uncontrolled benchmark based on national fuel consumption and fixed sulfur assumptions. Panel (b) shows the reconstruction and benchmark by fuel. Emissions are in million short tons per year, except that natural gas SO₂ is in thousand short tons per year. Early coal records are incomplete. Gas and oil estimates use continental consumption totals through 1960 and plant reports thereafter. The 1990 reconstruction includes nonutility generation and fuel consumed for useful heat at cogeneration plants. For 1990 NOₓ, the filled symbol uses the 1992 yearbook coal factors (primary) and the open symbol uses the 2003 factors (sensitivity).
+**Figure 1.** Estimated annual NOₓ and SO₂ emissions from U.S. power plants at ten-year intervals, 1940–1990. Panel (a) compares the sum of reconstructed coal, natural gas and fuel oil emissions with the EPA inventory and an uncontrolled benchmark based on national fuel consumption and fixed sulfur assumptions. Panel (b) shows the reconstruction and benchmark by fuel. Emissions are in million short tons per year, except that natural gas SO₂ is in thousand short tons per year. Early coal records are incomplete. Gas and oil estimates use continental consumption totals through 1960 and plant reports thereafter. The 1990 reconstruction includes nonutility generation and fuel consumed for useful heat at cogeneration plants. For 1990 NOₓ, the filled symbol uses the 1992 yearbook coal factors (primary) and the open symbol uses the 2003 factors (sensitivity).
 
 ## Interpretation and scope
 
@@ -32,7 +36,7 @@ See METHODS.md for input provenance, proxy choices and limitations.
 
 ## Reproduce the 1990 fuel-oil comparison
 
-After running the Figure 2 reconstruction, use Python with pandas, xlrd and openpyxl. Supply the original Form 759 workbook, the Form 867 ZIP and the EIA state emissions workbook linked in [METHODS.md](METHODS.md).
+After running the Figure 1 reconstruction, use Python with pandas, xlrd and openpyxl. Supply the original Form 759 workbook, the Form 867 ZIP and the EIA state emissions workbook linked in [METHODS.md](METHODS.md).
 
 ```sh
 python audit_oil_1990.py --utility f7591990u.xls --nonutility f906nonutil1989.zip --eia emission_annual.xlsx --out oil_audit.csv

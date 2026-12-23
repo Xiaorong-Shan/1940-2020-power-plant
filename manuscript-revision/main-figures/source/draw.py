@@ -6,16 +6,16 @@ in data/ alongside source/. Figures and checks are written to output/.
 The code uses Python 3.11+, numpy, pandas, scipy, matplotlib, reportlab and
 Ghostscript (gs). The DPI environment variable controls PNG resolution.
 
-1   TableS4_holdout_predictions.csv and the 1995–2020 CAMPD facility CSV
-2   Figure2a_national_short_tons.csv and Figure2b_by_fuel_short_tons.csv
-3   County fields, population, state codes, national PWE and boundary tables
+1   Figure2a_national_short_tons.csv and Figure2b_by_fuel_short_tons.csv
+2   County fields, population, state codes, national PWE and boundary tables
+3   State-level PWE from the same county fields and state boundaries
 4   Matched monitor and regional statistics tables and state boundaries
 5   Ranked site contributions and the ranking comparison table
-ga  County exposure inputs, state boundaries, coal inventory, HyADS assignments
+ga  Ranked site contributions, coal inventory, HyADS assignments
     and the utility coal series in EPA-454/R-00-002, Table 3-4
 
 Coordinates use points from the upper left of the canvas. The regular figure
-style follows the original 7.5-inch ggplot2/grid Figure 1. The TOC canvas
+style follows the original 7.5-inch ggplot2/grid template. The TOC canvas
 has the final dimensions of 3.25 by 1.75 inches.
 """
 import csv
@@ -196,7 +196,7 @@ def legend(cy):
         x+=legend_key+lead+width(s,small)+space
 
 
-def f2():
+def f1():
     national=read("Figure2a_national_short_tons.csv")
     fuel=read("Figure2b_by_fuel_short_tons.csv")
     years=list(range(1940,2000,10))
@@ -209,9 +209,9 @@ def f2():
             assert math.isclose(record[field],sum(rows[i][field] for rows in fl.values()),rel_tol=1e-10)
         assert i==5 or record['NOx_coal1992']==record['NOx_coal2003']
 
-    start('Figure_2',8.05*72)
+    start('Figure_1',8.05*72)
     # Keep (a) and (b) as the national and fuel-specific groups cited in the text.
-    # Match Figure 1's outer tag inset and its two-column annual-emissions panels.
+    # Use the shared outer tag inset and two-column layout.
     lab(tagX,tagBaseline,'(a)',ha='left')
     lab(tagX,firstrow+tagBaseline,'(b)',ha='left')
     unit_txt=' (million short tons yr|^−1|)'
@@ -288,62 +288,6 @@ def clip(x,y,w,h):
     c.saveState()
     p=c.beginPath();p.rect(x,H-y-h,w,h)
     c.clipPath(p,stroke=0)
-
-
-def f1():
-    # Use the full holdout for scatterplots and matched generation for annual mass.
-    observations=table('TableS4_holdout_predictions.csv').replace({'pollutant':{'NOX':'NOx'}})
-    facility=table('annual-emissions-facility-aggregation-1995-2020-CAMPD.csv')
-    data=observations.merge(facility[['Facility ID','Year','Gross Load (MWh)']],left_on=['facility_id','Year'],right_on=['Facility ID','Year'],validate='m:1')
-    data=data.loc[data.Year.between(1997,2020)&(data['Gross Load (MWh)']>0)].copy()
-    for k in ['observed','predicted']:
-        data[k]=data[k+'_EF_g_per_kWh']*data['Gross Load (MWh)']*1000/907184.74/1e6
-    annual=data.groupby(['pollutant','Year'])[['observed','predicted']].sum()
-    annual.to_csv(OUT/'Figure_1_annual_million_short_tons.csv')
-    start('Figure_1',7.1*72)
-    for j,pol in enumerate(['SO2','NOx']):
-        x=57.55+270*j; y=21.22; w=189.44
-        tag('ab'[j],270*j)
-        lab(x+w/2,y-9,chem(pol))
-        z=observations.loc[observations.pollutant==pol]
-        obs=z.observed_EF_g_per_kWh.values
-        pred=z.predicted_EF_g_per_kWh.values
-        assert np.isfinite(obs+pred).all() and np.min([obs,pred])>=0
-        r2=1-((pred-obs)**2).sum()/((obs-obs.mean())**2).sum()
-        nme=abs(pred-obs).sum()/obs.sum()*100
-        nmb=(pred-obs).sum()/obs.sum()*100
-        metrics=[round(r2,3),round(nme,1),round(nmb,1)]
-        assert np.isfinite(metrics).all()
-        print(pol, "holdout R², NME (%), NMB (%)", metrics)
-        lim=10
-        assert max(obs.max(),pred.max())<=lim
-        vals=[0,2.5,5,7.5,10]
-        units_ef=' (g kWh|^−1|)'
-        X,Y=axes(x,y,w,w,(0,lim),(0,lim),vals,vals,'Observed emission factor'+units_ef,'Predicted emission factor'+units_ef,lambda v:f'{v:.1f}',lambda v:f'{v:.1f}',offset=30)
-        clip(x,y,w,w)
-        rule([(x,y+w),(x+w,y)],'#595959',.65*unit,[4*.65*unit]*2)
-        c.setFillColor(HexColor(blue));c.setFillAlpha(.18)
-        for a,b in zip(X(obs),Y(pred)):c.circle(a,H-b,1.43,stroke=0,fill=1)
-        c.restoreState()
-        frame(x,y,w,w)
-        labels=[f'R² = {r2:.3f}',f'NME = {nme:.1f}%',f'NMB = {nmb:.1f}%'.replace('-','−')]
-        box(x+7.4,y+7.4,max(width(t,small) for t in labels)+7.7,38.7,'#FFFFFF',black,.25*unit,2.2)
-        for i,t in enumerate(labels):lab(x+11.1,y+17.2+11.6*i,t,small,ha='left')
-        tag('cd'[j],270*j,firstrow)
-        y+=firstrow
-        lab(x+w/2,y-9,chem(pol))
-        series1=annual.loc[pol]
-        assert list(series1.index)==list(range(1997,2021))
-        X,Y=axes(x,y,w,w,(1996,2021),(0,series1.max().max()*1.07),[2000,2005,2010,2015,2020],[[0,.5,1],[0,.3,.6,.9]][j],'Year','Annual emissions (million short tons yr|^−1|)',yformat=lambda v:f'{v:.1f}',offset=25)
-        for k,v in [('epa','observed'),('recon','predicted')]:
-            nodes=list(zip(X(series1.index.to_numpy()),Y(series1[v].values)))
-            path(k,nodes)
-            for u,q in nodes:mark(u,q,k)
-    for k,v,x in [('epa','CAMPD',191),('recon','XGBoost',272)]:
-        cy=H-13.36
-        path(k,[(x,cy),(x+30,cy)])
-        mark(x+15,cy,k);lab(x+35,cy+3.15,v,small,'left')
-    finish()
 
 
 def aea(lon,lat):
@@ -423,9 +367,9 @@ def exposures():
     return z,pwe,peaks
 
 
-def f3():
+def f2():
     z,pwe,_=exposures()
-    start('Figure_3',561)
+    start('Figure_2',561)
     tag('a')
     cm=colormaps['Blues']
     for j,year in enumerate(pwe.index):
@@ -464,6 +408,55 @@ def f3():
             rule(pts[5:7],blue,stroke,[3.1,2.55])
             rule(pts[6:],blue,stroke)
             for i,(a,b) in enumerate(pts):circle(a,b,2.47,blue if i<6 else '#ffffff',blue,1.12)
+    finish()
+
+
+def f3():
+    """Highest estimated PWE among the nine sampled years, by jurisdiction."""
+    z,pwe,years=exposures()
+    assert years.value_counts().to_dict()=={1960:1,1970:11,1980:17,1990:17,2000:3}
+    agg=z.groupby(['state_abbr','year'])[['weighted','population']].sum()
+    t=(agg.weighted/agg.population).unstack()
+    assert t.shape==(49,9) and years.equals(t.idxmax(axis=1))
+    assert pwe.idxmax()==1980 and t.max().max()<=7
+    order=np.argsort(-t.values,axis=1)
+    second=t.columns.values[order[:,1]]
+    high=t.max(axis=1)
+    next_value=np.take_along_axis(t.values,order[:,1:2],axis=1).ravel()
+    t.assign(highest_year=years,highest_pwe=high,second_year=second,
+             second_pwe=next_value,difference=high-next_value).to_csv(OUT/'State_peak_comparison.csv')
+    palette={1960:'#edc169',1970:'#a2d6ca',1980:'#55a8b8',1990:'#356ca7',2000:'#192f56'}
+    cm=colormaps['Blues']
+    start('Figure_3',245)
+    tag('a')
+    tag('b',270)
+    X,Y=mapcoords(134,22,251.6)
+    colors={s:col.to_hex(cm(high[s]/7)) for s in high.index}
+    polygons(X,Y,colors,False,'#55616D',.39)
+    a,b=aea(-77.02,38.91)
+    x,y=X(a),Y(b)
+    rule([(x,y),(x+19,y+10)],'#454B52',.57)
+    circle(x,y,1.95,colors['DC'],'#333A40',.56)
+    lab(x+21,y+14,'DC',small,'left')
+    label='Highest coal PM|_2.5| PWE (µg m|^−3|)'
+    lab(135,202,label)
+    colorbar(27.5,211,215,8,cm,np.linspace(0,1,8),[str(i) for i in range(8)])
+    X,Y=axes(312,18,212,182,(1954,2006),(-.22,7.22),list(palette),range(8),None,label,offset=25)
+    # Spread points horizontally only, preserving each state's exact y coordinate.
+    for year,color in palette.items():
+        group=high[years==year].sort_values(ascending=False)
+        used=[]
+        for j,(st,value) in enumerate(group.items()):
+            v=Y(value)
+            options=[0]+[q*sgn for q in range(1,20) for sgn in (1,-1)]
+            delta=next(u for u in options if all((v-b)**2+(u-a)**2>=4.52**2 for a,b in used))
+            used.append((delta,v))
+            x=X(year)+delta
+            circle(x,v,2.03,color,'#203C59',.48)
+            if j==0:
+                lab(x+5.0,v+3.05,st,small,'left')
+        lab(X(year),224,'('+str(len(group))+')',small)
+    lab(418,238,'Year of highest PWE')
     finish()
 
 
@@ -569,13 +562,19 @@ def abstract():
     assert used.index.equals(ref.index) and (used <= ref).all()
     m=pd.DataFrame({'EPA_utility_coal_SO2_short_tons':ref,'HyADS_coal_SO2_excluding_nonutility_short_tons':used,'all_HyADS_coal_SO2_short_tons':inv.hyads_SO2,'ratio_percent':used/ref*100})
     m.to_csv(OUT/'TOC_coal_SO2_comparison.csv',index_label='year')
-    _,_,peak=exposures()
+    sites=table('ranked_sites_Lucas.csv').sort_values('rank_pwe')
+    top=math.ceil(.10*len(sites))
+    share=sites.head(top).share_pct.sum()/100
+    assert len(sites)==852 and top==86 and np.isclose(sites.share_pct.sum(),100)
+    assert np.isclose(share*100,59.0948989363557)
+    pd.DataFrame([dict(sites=len(sites),top_sites=top,pwe_share=share)]).to_csv(
+        OUT/'TOC_ranked_site_share.csv',index=False)
     start('Graphical_Abstract',126,234)
     # Physical size = 3.25 by 1.75 inches, including labels.
     lab(51.8,9.4,'Coal SO|_2| emissions',8.6)
     lab(51.8,19.1,'U.S. utilities, million short tons',7.15)
-    lab(173,9.4,'Year of peak exposure',8.6)
-    lab(173,19.1,'Population-weighted coal PM|_2.5',7.15)
+    lab(174,9.4,'Coal PM|_2.5| exposure',8.6)
+    lab(174,19.1,'Six study years, 1940–1990',7.15)
     left=20.5;scale=4.78
     total='#c7d1dd'
     for v in [0,5,10,15]:
@@ -592,20 +591,27 @@ def abstract():
     lab(18.2,119,'EPA total',7.2,'left')
     box(56.1,114.4,9.7,4.3,blue)
     lab(68.6,119,'In HyADS',7.2,'left')
-    X,Y=mapcoords(173.0,26.1,118.1)
-    pal={1960:'#edc169',1970:'#a2d6ca',1980:'#55a8b8',1990:'#356ca7',2000:'#192f56'}
-    colors={s:pal[int(t)] for s,t in peak.items()}
-    polygons(X,Y,colors,False,'#ffffff',.44)
-    # Mark the District of Columbia at the map scale.
-    a,b=aea(-77.036,38.907)
-    u,v=X(a),Y(b)
-    rule([(u,v),(225,68.3)],'#4a545e',.46)
-    circle(u,v,1.42,colors['DC'],'#ffffff',.39)
-    lab(226.5,74.2,'DC',6.4)
-    for i,yr in enumerate(pal):
-        xp=128.8+i*22.15
-        box(xp-10.45,103.2,20.9,6.8,pal[yr])
-        lab(xp,119,yr,7)
+    # The right panel uses all modeled sites, matching the national PWE ranking.
+    # The two blue widths encode the same sites as fractions of two totals.
+    rule([(111,4),(111,122)],'#d7dee8',.62)
+    x=123
+    w=102
+    a=top/len(sites)
+    lab(174,34,f'Top {top} of {len(sites)} sites',8.3)
+    box(x,39,w,10,total)
+    box(x,39,w*a,10,blue)
+    curve=c.beginPath()
+    curve.moveTo(x,H-49)
+    curve.lineTo(x+w*a,H-49)
+    curve.curveTo(x+w*a,H-65,x+w*share,H-62,x+w*share,H-78)
+    curve.lineTo(x,H-78)
+    curve.close()
+    c.setFillColor(HexColor('#dce8f7'))
+    c.drawPath(curve,fill=1,stroke=0)
+    box(x,78,w,10,total)
+    box(x,78,w*share,10,blue)
+    lab(174,102,f'{100*share:.1f}% of mean national',8.25)
+    lab(174,113,'population-weighted exposure',7.55)
     finish()
 
 

@@ -2,7 +2,7 @@
 
 Run `python figure_s7.py` with Python 3, pandas, NumPy and matplotlib. The script writes the PDF, PNG and two CSV tables next to itself. Copy the four files in data/ from Figure_S7_Replication.zip into the adjacent data/ directory before running the script.
 
-The Figure 3 county data supply decennial county means (µg/m³), county identifiers and population counts. The script retains eligible counties with positive population and finite concentration. It checks county counts, population totals and national weighted means against the archived Figure 3 summary before linking to the year-specific poverty classification.
+The Figure 2 county data supply decennial county means (µg/m³), county identifiers and population counts. The script retains eligible counties with positive population and finite concentration. It checks county counts, population totals and national weighted means against the archived Figure 2 summary before linking to the year-specific poverty classification.
 
 A county is high poverty when its rate is at least 20%. County population weights determine each group's mean. The difference column equals the high-poverty mean minus the other mean. Unmatched and unclassified county-years are excluded from the group means and reported separately.
 

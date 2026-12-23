@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Figure 2. R >= 4.1 with Cairo support, no add-on packages.
+# Figure 1. R >= 4.1 with Cairo support, no add-on packages.
 # From a shell use Rscript run.R. In RStudio, open the extracted folder and source run.R.
 args <- commandArgs(trailingOnly = FALSE)
 here <- grep("^--file=",args,value=TRUE)
@@ -16,4 +16,4 @@ source("coal.R", encoding="UTF-8")
 source("gas_oil.R",encoding="UTF-8")
 source("combine.R",encoding="UTF-8")
 source("plot.R",encoding="UTF-8")
-message("Figure 2 complete. See output/ for graphics, plotted data, and checks.")
+message("Figure 1 complete. See output/ for graphics, plotted data, and checks.")
